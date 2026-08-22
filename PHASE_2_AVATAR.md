@@ -53,7 +53,7 @@ gets only audio and animation metadata.
 
 ## Acceptance targets
 
-- Local animation stays smooth while Kokoro or Chatterbox runs on CPU.
+- Local animation stays smooth while Kokoro runs on CPU.
 - Mouth motion starts within 150 milliseconds of audible speech and stops on
   barge-in within one rendered frame plus the audio buffer.
 - Claude and Codex can alternate without restarting the avatar server.
