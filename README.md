@@ -18,8 +18,8 @@ That's not a demo clip. That's minute one.
 
 Four pieces, each its own open repo, each excellent alone, assembled here into one agent:
 
-- **The mind: [ai-memory-vault](https://github.com/jaredrhod/ai-memory-vault).** A real, persistent memory built on plain text files your AI reads and writes. Claude and Codex may share one vault or use separate vaults.
-- **The mouth: [backtalk](https://github.com/jaredrhod/backtalk).** Hold a key, talk out loud, and the selected Claude or Codex brain answers through your speakers. Kokoro is the installed on-device voice. The Chatterbox Nano adapter remains experimental until its flagged upstream dependency is reviewed.
+- **The mind: [ai-memory-vault](https://github.com/karsan8119/ai-memory-vault).** A real, persistent memory built on plain text files your AI reads and writes. Claude and Codex may share one vault or use separate vaults.
+- **The mouth: [backtalk](https://github.com/karsan8119/backtalk).** Hold a key, talk out loud, and the selected Claude or Codex brain answers through your speakers. Kokoro is the installed on-device voice. The Chatterbox Nano adapter remains experimental until its flagged upstream dependency is reviewed.
 - **The face: [ai-visualizer](https://github.com/jaredrhod/ai-visualizer).** Full-screen visualizers that idle, listen, think, and speak in sync with the real conversation. Four faces ship, including the living circuit board from my videos.
 - **The hands, the optional extra: [barehands](https://github.com/jaredrhod/barehands).** Move notes and images around your screen with your bare hands through your webcam. No headset, no controllers. Opens in its own window instead of the face. Take it now or add it later by running the same install again.
 

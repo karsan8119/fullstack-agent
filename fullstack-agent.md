@@ -73,8 +73,9 @@ Collect every remaining answer now, so no later step ever has to ask. Skip anyth
 ## Phase 3: Install the pieces
 
 Clone each shared body piece into `STACK_ROOT` as a sibling of this repo. Use
-`github.com/karsan8119/backtalk` for the dual-provider voice fork. Use
-`github.com/jaredrhod/<name>` for ai-memory-vault, barehands, and ai-visualizer.
+`github.com/karsan8119/backtalk` for the dual-provider voice fork and
+`github.com/karsan8119/ai-memory-vault` for the dual-provider memory fork. Use
+`github.com/jaredrhod/<name>` only for barehands and ai-visualizer.
 
 **The adoption exceptions, checked before each clone:**
 
