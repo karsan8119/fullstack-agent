@@ -18,7 +18,7 @@ rem
 rem SPDX-License-Identifier: AGPL-3.0-or-later
 
 rem Pulls the newest version of every installed piece, and of this repo.
-rem Your files live outside the repos, so updates never touch them. If git
+rem Your instruction files, vaults, and provider configs are user-owned. If git
 rem reports a conflict on a config you edited, your edit wins.
 
 rem Run from a temp copy: cmd reads .bat files by byte offset, so a script

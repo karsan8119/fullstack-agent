@@ -23,14 +23,36 @@
 #   backtalk      (the voice, runs in this terminal; Ctrl-C stops EVERYTHING)
 # Pieces you didn't install are skipped automatically.
 #
-#   ./start.sh          everything installed
-#   ./start.sh voice    the voice and the face (no hands)
-#   ./start.sh hands    the voice and the hands board (no face)
+#   ./start.sh                       everything, Claude brain
+#   ./start.sh voice codex           Codex voice + face (no hands)
+#   ./start.sh hands claude          Claude voice + hands (no face)
+# Arguments may appear in either order. FULLSTACK_PROVIDER can set the
+# standing default; explicit claude/codex wins.
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 HOME_DIR="$(dirname "$HERE")"
-MODE="${1:-all}"
+MODE="all"
+PROVIDER="${FULLSTACK_PROVIDER:-claude}"
 PIDS=()
+
+for arg in "$@"; do
+  case "$arg" in
+    all|voice|hands) MODE="$arg" ;;
+    claude|codex) PROVIDER="$arg" ;;
+    *)
+      echo "Usage: $0 [all|voice|hands] [claude|codex]" >&2
+      exit 2
+      ;;
+  esac
+done
+
+case "$PROVIDER" in
+  claude|codex) ;;
+  *)
+    echo "FULLSTACK_PROVIDER must be claude or codex" >&2
+    exit 2
+    ;;
+esac
 
 cleanup() {
   trap - EXIT INT TERM
@@ -40,7 +62,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-echo "fullstack-agent: starting from $HOME_DIR"
+echo "fullstack-agent: starting from $HOME_DIR (brain: $PROVIDER)"
 
 if [ -d "$HOME_DIR/ai-visualizer" ] && [ "$MODE" != "hands" ]; then
   (cd "$HOME_DIR/ai-visualizer" && exec python3 server.py) &
@@ -55,8 +77,13 @@ if [ -d "$HOME_DIR/barehands" ] && [ "$MODE" != "voice" ]; then
 fi
 
 if [ -d "$HOME_DIR/backtalk" ]; then
-  echo "  voice: starting (hold your talk key and speak; Ctrl-C here stops everything)"
-  cd "$HOME_DIR/backtalk" && ./run.sh
+  echo "  voice: starting $PROVIDER (hold your talk key and speak; Ctrl-C here stops everything)"
+  cd "$HOME_DIR/backtalk"
+  if [ -x "./run-$PROVIDER.sh" ]; then
+    "./run-$PROVIDER.sh"
+  else
+    ./run.sh --provider "$PROVIDER"
+  fi
 else
   echo
   echo "No voice installed; servers are up. Ctrl-C stops everything."

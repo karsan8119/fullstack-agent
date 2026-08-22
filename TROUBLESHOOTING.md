@@ -4,13 +4,17 @@ This file covers only the problems that live BETWEEN the pieces. Each piece owns
 
 ## I closed the window in the middle of setup
 
-Nothing is lost. Open a new terminal (PowerShell on Windows), go back to the toolbox folder (`cd ~/my-agent/fullstack-agent`, or on Windows `cd $HOME\my-agent\fullstack-agent`), and run:
+Nothing is lost. Open a new terminal (PowerShell on Windows) and go back to
+the toolbox folder. For Claude, run:
 
 ```
 claude --continue
 ```
 
-That reopens your most recent session with its memory intact; tell it "we got cut off, keep going with the setup." If it can't find a session to continue, run `claude "set me up"` instead: the installer starts over, finds everything already downloaded, and skips ahead instead of redoing it.
+For Codex, run `codex resume` and choose the recent setup thread. Tell it “we
+got cut off, keep going with setup.” If no session is available, run the
+installer provider again with `claude "set me up"` or `codex "set me up"`.
+The wizard discovers completed work and continues.
 
 ## The install command opened Claude Code, but it acts like nothing's there
 
@@ -32,14 +36,16 @@ Then this is your first-ever launch of Claude Code, and it runs its own one-time
 
 The wiring is one config line, plus a restart. Check both:
 
-1. `ai-visualizer/ai-visualizer.json` should have `"bus_dir"` pointing at your backtalk folder. (The same wire can run from the other side instead: `"signals_dir"` in `backtalk/backtalk.json` pointing at the visualizer folder. One direction, not both.)
+1. `ai-visualizer/ai-visualizer.json` should have `"bus_dir"` pointing at your backtalk folder. (The same wire can run from the other side instead: `"signals_dir"` in the selected provider's backtalk config. One direction, not both.)
 2. Restart the visualizer server after any config change (Ctrl-C the stack, run start.sh again). Config edits only take effect on restart.
 
 While the agent speaks, the backtalk folder should contain fresh `.voice_state` and `.voice_waveform` files. If they are not appearing, the problem is on the voice side; work backtalk's own guide.
 
 ## The greeting doesn't speak on launch
 
-The greeting line lives in `backtalk/backtalk.json` under `"greeting"`. If it is missing or empty, the launch is silent by configuration. The voice piece itself failing to start is a different problem; its terminal output says why, and its guide covers the classics.
+The greeting lives in `backtalk/backtalk-claude.json` or
+`backtalk/backtalk-codex.json`. If it is missing or empty, that provider starts
+silently by configuration.
 
 ## start.sh says a piece is starting but nothing appears
 
@@ -49,12 +55,19 @@ The greeting line lives in `backtalk/backtalk.json` under `"greeting"`. If it is
 
 ## My agent forgot who it is
 
-Your agent's identity lives in the `CLAUDE.md` in your HOME folder (the folder containing all the tool folders), and Claude Code only reads it when you open Claude Code IN that folder. Opening Claude Code inside one of the tool subfolders boots the tool's own instructions instead. Daily habit: work from the home folder.
+Claude's identity lives in its configured brain home's `CLAUDE.md`; Codex's
+lives in `AGENTS.md`. Shared mode points both at one brain home, while
+independent mode uses two paths. Check `agent_dir` in the matching backtalk
+config, then open that provider in exactly that folder.
 
 ## I moved my agent folder somewhere else
 
-Everything is wired with paths, so a move breaks the wires. Open Claude Code in the new location and say: "read fullstack-agent/fullstack-agent.md and re-run the wiring phase." Rewiring takes a minute and touches only the config paths.
+Everything is wired with paths, so a move breaks the wires. Open Claude or
+Codex in the toolbox folder and ask it to read `fullstack-agent.md` and re-run
+the wiring phase. Rewiring touches only config paths.
 
 ## Updates
 
-`./fullstack-agent/update.sh` pulls every piece. Your files (your CLAUDE.md, your vault, your notes) are never inside the repos' tracked files, so updates cannot touch them. If git complains about a config file you edited (backtalk.json, ai-visualizer.json), your edit wins; keep your version.
+`./fullstack-agent/update.sh` pulls every piece. Your instruction files,
+vaults, notes, and provider configs are user-owned, so updates do not replace
+them. If git reports a config conflict, keep the user's version.
