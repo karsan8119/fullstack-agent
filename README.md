@@ -1,8 +1,8 @@
 # fullstack-agent
 
-> **Never used Claude Code?** Start at [jaredrhod.com](https://jaredrhod.com): pick your situation and it routes you to the right path.
-
-**Runs on:** Claude Code only; the installer itself is a Claude Code wizard. The $20 Pro plan is enough.
+**Runs on:** Claude Code, Codex, or both. Dual mode keeps the two brains
+independent: separate SDKs, instructions, models, approvals, conversations,
+resume files, and logs. They share only the body layers you choose.
 
 Not an agent that writes full-stack code. **An agent that HAS a full stack: memory, voice, and face, plus an optional set of hands.** This repo assembles my whole setup on your machine in one guided conversation, and when it finishes, your screen is a living circuit board with your agent's name on the chip, and it speaks first:
 
@@ -18,32 +18,52 @@ That's not a demo clip. That's minute one.
 
 Four pieces, each its own open repo, each excellent alone, assembled here into one agent:
 
-- **The mind: [ai-memory-vault](https://github.com/jaredrhod/ai-memory-vault).** A real, persistent memory built on plain text files your AI reads and writes. It remembers you, your work, and every lesson, across every session, with no size ceiling.
-- **The mouth: [backtalk](https://github.com/jaredrhod/backtalk).** Hold a key, talk out loud, and your agent answers through your speakers about a second later, with all its tools and its whole personality.
+- **The mind: [ai-memory-vault](https://github.com/karsan8119/ai-memory-vault).** A real, persistent memory built on plain text files your AI reads and writes. Claude and Codex may share one vault or use separate vaults.
+- **The mouth: [backtalk](https://github.com/karsan8119/backtalk).** Hold a key, talk out loud, and the selected Claude or Codex brain answers through your speakers. Kokoro is the installed on-device voice. The Chatterbox Nano adapter remains experimental until its flagged upstream dependency is reviewed.
 - **The face: [ai-visualizer](https://github.com/jaredrhod/ai-visualizer).** Full-screen visualizers that idle, listen, think, and speak in sync with the real conversation. Four faces ship, including the living circuit board from my videos.
 - **The hands, the optional extra: [barehands](https://github.com/jaredrhod/barehands).** Move notes and images around your screen with your bare hands through your webcam. No headset, no controllers. Opens in its own window instead of the face. Take it now or add it later by running the same install again.
 
 Every piece is optional. The wizard asks which ones you want and explains each in plain English before you decide.
 
+For the next face layer, see [PHASE_2_AVATAR.md](PHASE_2_AVATAR.md): local
+WebGL/3D first, with an optional remote NVIDIA photoreal backend later. Raw
+LivePortrait/Kling is deliberately not coupled to either brain.
+
 ## Install
 
-You need [Claude Code](https://jaredrhod.com/start) with a Claude subscription. Mac and Linux also use git (macOS offers to install it the first time you use it). Windows needs nothing else: the installer sets up git for you during setup. Then one paste into your terminal.
+You need at least one signed-in coding agent: Claude Code or
+[Codex CLI](https://developers.openai.com/codex/cli). Mac and Linux also use
+git. Windows setup can install git during the wizard.
+
+Choose the brain that should run the installer. You can add the other one in
+the interview.
 
 Mac and Linux:
 
 ```
-mkdir -p ~/my-agent && cd ~/my-agent && git clone https://github.com/jaredrhod/fullstack-agent && cd fullstack-agent && claude "set me up"
+mkdir -p ~/my-agent && cd ~/my-agent && git clone https://github.com/karsan8119/fullstack-agent && cd fullstack-agent && claude "set me up"
+```
+
+Or with Codex:
+
+```bash
+mkdir -p ~/my-agent && cd ~/my-agent && git clone https://github.com/karsan8119/fullstack-agent && cd fullstack-agent && codex "set me up"
 ```
 
 Windows (PowerShell):
 
 ```
-$d="$env:USERPROFILE\.local\bin"; if (Test-Path "$d\claude.exe") { $env:Path="$d;$env:Path" }; New-Item -ItemType Directory -Force -Path $HOME\my-agent | Out-Null; cd $HOME\my-agent; if (-not (Test-Path fullstack-agent)) { Invoke-WebRequest https://github.com/jaredrhod/fullstack-agent/archive/refs/heads/main.zip -OutFile fsa.zip; Expand-Archive fsa.zip . -Force; Rename-Item fullstack-agent-main fullstack-agent; Remove-Item fsa.zip }; cd fullstack-agent; if (Get-Command claude -ErrorAction SilentlyContinue) { claude "set me up" } else { Write-Output "Claude Code is not installed yet. Install it first at https://jaredrhod.com/start then paste this again." }
+New-Item -ItemType Directory -Force -Path $HOME\my-agent | Out-Null; cd $HOME\my-agent; if (-not (Test-Path fullstack-agent)) { Invoke-WebRequest https://github.com/karsan8119/fullstack-agent/archive/refs/heads/main.zip -OutFile fsa.zip; Expand-Archive fsa.zip . -Force; Rename-Item fullstack-agent-main fullstack-agent; Remove-Item fsa.zip }; cd fullstack-agent; codex "set me up"
 ```
 
-(The Windows command downloads the toolbox as a zip on purpose, so it works on a machine with no git installed. The installer sets up git for you during setup. Safe to paste twice: a second run skips the download and picks up where it left off. If it tells you Claude Code is not installed yet, do the [start page](https://jaredrhod.com/start) first. Heads up for that step on Windows: the Claude Code installer downloads about 330 MB and prints nothing at all while it does, so leave that window alone until it says Installation complete.)
+(The Windows command downloads the toolbox as a zip so it works before git
+is installed. To use Claude as the installer instead, replace `codex` in the
+last command with `claude`.)
 
-Claude Code opens with the installer already talking to you. (The agent lives in a folder right in your home directory on purpose: on Macs, things that run in the background out of Documents get silently blocked by the system.) Everything after that is a conversation: it asks for your agent's name and personality (or hands you mine, Jarvis, ready to use), which pieces you want, and where your notes live. It does the installing, the configuring, and the wiring itself.
+The selected coding agent opens with the installer already talking. The
+wizard asks whether you want Claude, Codex, or both; whether dual brains share
+an identity/memory or stay separate; which body pieces you want; and which
+local voice to install. It does the installing, configuring, and wiring.
 
 ## Already built some of this?
 
@@ -55,10 +75,10 @@ Then you're exactly who this was designed around. If you set up a memory vault, 
 
 ## After setup
 
-- **Use your agent:** the wizard leaves three shortcuts on your Desktop, named after your agent. **Chat** opens a typed session, terminal only. **Talk** starts the voice and the face. **Barehands** starts the voice and the hands board (the board is the screen in that mode). Double-click the mood you want; Ctrl-C in the window stops it. (They just run `fullstack-agent/start.sh`, or `start.bat` on Windows, if you ever prefer the terminal.)
+- **Use your agent:** the wizard leaves provider-labelled shortcuts on your Desktop. **Chat** opens the chosen typed brain. **Talk** starts that brain with the voice and face. **Barehands** starts that brain with the voice and hands board. From a terminal, use `fullstack-agent/start.sh voice claude` or `fullstack-agent/start.sh voice codex` (same arguments on Windows).
 - **Something broken or confusing? Ask your agent to fix it.** Seriously. Open the chat and describe the problem. Every repo here ships a troubleshooting guide written for your agent to read, and your agent is instructed during setup to do the fixing itself. This is the part everyone finds out late: you never have to debug this stack yourself.
 - **Update everything:** `./fullstack-agent/update.sh` (Windows: `fullstack-agent\update.bat`). Your files live outside the repos, so updates never touch who your agent is or what it remembers.
-- **Daily habit:** open Claude Code in your agent's folder. That's where it lives.
+- **Daily habit:** open each coding agent in its configured brain folder. Shared mode points both at one home; independent mode gives each its own.
 
 ## The fine print that matters
 

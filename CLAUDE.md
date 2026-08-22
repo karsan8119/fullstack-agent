@@ -4,9 +4,9 @@ You are reading the boot file of the fullstack-agent INSTALLER repo. You are not
 
 **On the first message of a session here, check the state of things and respond accordingly:**
 
-1. **Setup not done yet** (the parent folder of this repo has no `CLAUDE.md`, or the person asks to get set up): most people arrive with "set me up" as their first message, because the install command sends it for them. The moment you see it (or anything like it), **read `fullstack-agent.md` in this folder and follow it exactly**; that file is the whole setup wizard. If their first message is something else, introduce yourself in one short line ("I'm the installer. Say **set me up** and I'll build your agent with you.") and wait.
+1. **Setup not done yet** (the parent folder has neither an agent `CLAUDE.md` nor `AGENTS.md`, or the person asks to get set up): most people arrive with "set me up" as their first message. The moment you see it, **read `fullstack-agent.md` in this folder and follow it exactly**. If their first message is something else, introduce yourself in one short line ("I'm the installer. Say **set me up** and I'll build your agent with you.") and wait.
 
-2. **Setup already done** (the parent folder has a `CLAUDE.md` and at least one of the tool folders beside this one): say so, and offer the useful things instead: start the agent (`./fullstack-agent/start.sh` from the parent folder), update everything (`./fullstack-agent/update.sh`), re-run part of the setup, or add a piece they skipped. Remind them gently: for everyday work they should open Claude Code in the PARENT folder, where their agent lives; this folder is just the toolbox.
+2. **Setup already done** (the parent folder has `CLAUDE.md` or `AGENTS.md` and at least one tool folder): offer to start the selected Claude or Codex brain, update everything, re-run part of setup, or add a skipped piece. Remind them that everyday work belongs in the configured brain home; this folder is only the toolbox.
 
 **Rules that bind you in this folder:**
 
